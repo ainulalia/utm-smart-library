@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UTM Smart Library — search, scan and locate library books." />
+  <title>UTM Smart Library | Smart Book Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script src="js/app.js?v=2" defer></script>
+  <script src="js/scanner.js?v=2" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="UTM Smart Library home">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7.5c4.3-1.8 8.3-1.4 12 1.1v17c-3.7-2.5-7.7-2.9-12-1.1zM28 7.5c-4.3-1.8-8.3-1.4-12 1.1v17c3.7-2.5 7.7-2.9 12-1.1z"/><path d="M16 8.6v17"/></svg></span>
+      <span><strong>UTM <em>SMART</em> LIBRARY</strong><small>SMART BOOK FINDER</small></span>
+    </a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#search">Find a Book</a>
+      <a class="nav-link" href="#how-it-works">How It Works</a>
+      <a class="nav-link" href="#admin">Librarian</a>
+    </nav>
+    <a class="header-cta" href="#search"><span>Find a book</span><span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-pattern"></div>
+      <div class="hero-content">
+        <div class="eyebrow light"><span class="eyebrow-dot"></span> YOUR CAMPUS LIBRARY, MADE EASIER</div>
+        <h1>Find your next<br><span>great read.</span></h1>
+        <p class="hero-copy">Search the catalogue or scan a book barcode to discover its details and where it belongs in the library.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#search">Explore books <span>→</span></a>
+          <button class="btn btn-outline-light" id="heroScanBtn"><span class="scan-icon">▥</span> Scan a barcode</button>
+        </div>
+        <div class="hero-note"><span class="note-check">✓</span> A simple way to find books around the library</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of books">
+        <div class="floating-label label-top"><span class="label-icon">⌕</span><span><b>Smart search</b><small>Find books in seconds</small></span></div>
+        <div class="book-stack">
+          <div class="book book-one"><span>THE ART OF<br>COMPUTING</span><small>SCIENCE & TECHNOLOGY</small></div>
+          <div class="book book-two"><span>DESIGN<br>THINKING</span><small>IDEAS INTO ACTION</small></div>
+          <div class="book book-three"><span>DATA<br>MATTERS</span><small>DISCOVER • LEARN</small></div>
+          <div class="book book-four"><span>THE<br>KNOWLEDGE<br>BOOK</span></div>
+        </div>
+        <div class="floating-label label-bottom"><span class="pin-icon">⌖</span><span><b>Know the location</b><small>Floor · Section · Shelf</small></span></div>
+        <div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✦</div>
+      </div>
+      <div class="hero-bottom"><span>SEARCH</span><span class="hero-line"></span><span>SCAN</span><span class="hero-line"></span><span>LOCATE</span></div>
+    </section>
+
+    <section class="search-section section-wrap" id="search">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> THE BOOK CATALOGUE</div><h2>What are you<br class="mobile-break"> looking for?</h2></div>
+        <p>Find a book by its title, author or ISBN. We’ll help you track down its shelf location.</p>
+      </div>
+      <div class="search-panel">
+        <div class="search-input-wrap"><span class="search-symbol">⌕</span><input id="searchInput" type="search" placeholder="Search by book title, author or ISBN..." autocomplete="off" aria-label="Search books"><button id="clearSearch" class="clear-search" aria-label="Clear search">×</button></div>
+        <button class="btn btn-maroon search-btn" id="searchBtn">Search books <span>→</span></button>
+      </div>
+      <div class="search-tools"><span class="results-count" id="resultsCount">Loading catalogue...</span><button class="scan-text-btn" id="searchScanBtn"><span>▥</span> Scan a barcode instead</button></div>
+      <div class="filter-row"><span class="filter-label">QUICK FILTER</span><button class="filter-chip active" data-filter="all">All books</button><button class="filter-chip" data-filter="Available">Available</button><button class="filter-chip" data-filter="Borrowed">Borrowed</button><button class="filter-chip" data-filter="Reference only">Reference only</button></div>
+      <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>No books found</h3><p>Try another title, author or ISBN. You can also scan the barcode printed on a book.</p><button class="btn btn-maroon" id="resetSearch">Show all books</button></div>
+      <div class="catalogue-foot"><span>Showing sample catalogue records for demonstration</span><span class="catalogue-dot"></span><span id="catalogueTotal">0 titles</span></div>
+    </section>
+
+    <section class="scan-banner">
+      <div class="scan-banner-icon">▥</div><div class="scan-banner-copy"><span class="eyebrow light">GOT A BOOK IN FRONT OF YOU?</span><h2>Scan it. Find it.</h2><p>Use your device camera or upload a barcode image to look up a book by ISBN.</p></div><button class="btn btn-yellow" id="bannerScanBtn">Open barcode scanner <span>→</span></button>
+      <div class="scan-banner-decoration">⌗</div>
+    </section>
+
+    <section class="how-section section-wrap" id="how-it-works">
+      <div class="section-heading centered"><div class="eyebrow"><span class="eyebrow-dot"></span> EASY AS 1, 2, 3</div><h2>From search to shelf.</h2><p>Spend less time looking around and more time learning.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-number">01</div><div class="step-icon search-step">⌕</div><h3>Search or scan</h3><p>Enter a book title, author or ISBN. Prefer a quicker way? Scan the barcode on the book.</p></article>
+        <article class="step-card"><div class="step-number">02</div><div class="step-icon details-step">▤</div><h3>View book details</h3><p>Check the title, author, ISBN, publication details and current availability.</p></article>
+        <article class="step-card"><div class="step-number">03</div><div class="step-icon location-step">⌖</div><h3>Go to its shelf</h3><p>Follow the floor, collection section and shelf code to find the book in the library.</p></article>
+      </div>
+    </section>
+
+    <section class="admin-section" id="admin">
+      <div class="section-wrap admin-inner">
+        <div class="admin-intro"><div class="eyebrow light"><span class="eyebrow-dot"></span> FOR LIBRARY STAFF</div><h2>Keep the catalogue<br>up to date.</h2><p>Manage the demonstration catalogue by adding new books or updating their location and availability.</p><div class="admin-note"><span>ⓘ</span> Changes are saved in this browser only. This prototype is not connected to UTM’s official library system.</div></div>
+        <div class="admin-card"><div class="admin-card-head"><div><span class="admin-kicker">CATALOGUE MANAGEMENT</span><h3>Book inventory</h3></div><span class="admin-lock">ADMIN DEMO</span></div><div class="admin-stats"><div><strong id="adminBookCount">—</strong><span>Book records</span></div><div><strong id="adminAvailableCount">—</strong><span>Available</span></div><div><strong id="adminBorrowedCount">—</strong><span>Borrowed</span></div></div><button class="btn btn-yellow admin-add-btn" id="addBookBtn">＋ Add a new book</button><button class="admin-manage-link" id="manageBooksBtn">Manage catalogue <span>→</span></button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7.5c4.3-1.8 8.3-1.4 12 1.1v17c-3.7-2.5-7.7-2.9-12-1.1zM28 7.5c-4.3-1.8-8.3-1.4-12 1.1v17c3.7-2.5 7.7-2.9 12-1.1z"/><path d="M16 8.6v17"/></svg></span><span><strong>UTM <em>SMART</em> LIBRARY</strong><small>SMART BOOK FINDER</small></span></a><p>Find your book. Find your way.</p><span class="footer-copy">© 2026 UTM Smart Library Prototype</span></footer>
+
+  <!-- Book details modal -->
+  <div class="modal-backdrop hidden" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle"><div class="modal-card book-modal"><button class="modal-close" data-close="bookModal" aria-label="Close">×</button><div id="bookModalContent"></div></div></div>
+
+  <!-- Scanner modal -->
+  <div class="modal-backdrop hidden" id="scannerModal" role="dialog" aria-modal="true" aria-labelledby="scannerTitle"><div class="modal-card scanner-modal"><button class="modal-close" data-close="scannerModal" aria-label="Close">×</button><div class="modal-eyebrow">SMART BOOK SCANNER</div><h2 id="scannerTitle">Scan a book barcode</h2><p class="modal-description">Point your camera at the barcode on the back of a book, or upload a barcode image.</p><div class="scanner-tabs"><button class="scanner-tab active" data-scanner-tab="camera">Use camera</button><button class="scanner-tab" data-scanner-tab="upload">Upload image</button></div><div id="cameraPanel"><div id="reader"></div><div class="camera-controls"><label class="select-label" for="cameraSelect">Camera</label><select id="cameraSelect"><option value="">Choose a camera</option></select><button class="btn btn-maroon" id="startCameraBtn">Start camera</button><button class="btn btn-light hidden" id="stopCameraBtn">Stop camera</button></div><p class="scanner-hint" id="cameraHint">Camera access requires permission and a secure connection (HTTPS or localhost).</p></div><div id="uploadPanel" class="hidden"><label class="upload-zone" for="barcodeFile"><span class="upload-icon">↑</span><strong>Choose a barcode image</strong><span>JPG, PNG or other image formats</span><input type="file" id="barcodeFile" accept="image/*"></label><p class="scanner-hint">For best results, use a clear, well-lit photo where the barcode is not cropped.</p></div><div class="scan-feedback" id="scanFeedback" aria-live="polite"></div></div></div>
+
+  <!-- Add/edit book modal -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle"><div class="modal-card admin-modal"><button class="modal-close" data-close="adminModal" aria-label="Close">×</button><div class="modal-eyebrow">LIBRARIAN WORKSPACE · DEMO</div><h2 id="adminModalTitle">Add a new book</h2><p class="modal-description">Enter the book details and its shelf location.</p><form id="bookForm" class="book-form"><input type="hidden" id="editId"><label>Book title<input id="bookTitle" required maxlength="120" placeholder="e.g. Introduction to Computing"></label><div class="form-two"><label>Author<input id="bookAuthor" required maxlength="100" placeholder="Author name"></label><label>ISBN / Barcode<input id="bookIsbn" required maxlength="20" placeholder="978..." inputmode="numeric"></label></div><div class="form-two"><label>Category<input id="bookCategory" required maxlength="60" placeholder="e.g. Computer Science"></label><label>Publisher<input id="bookPublisher" maxlength="100" placeholder="Publisher"></label></div><div class="form-three"><label>Floor<input id="bookFloor" required placeholder="Level 3"></label><label>Section<input id="bookSection" required placeholder="Science"></label><label>Shelf<input id="bookShelf" required placeholder="B-12"></label></div><div class="form-two"><label>Publication year<input id="bookYear" type="number" min="1000" max="2100" placeholder="2024"></label><label>Availability<select id="bookStatus"><option>Available</option><option>Borrowed</option><option>Reference only</option></select></label></div><div class="form-actions"><button type="button" class="btn btn-light" data-close="adminModal">Cancel</button><button type="submit" class="btn btn-maroon">Save book</button></div></form></div></div>
+
+  <!-- Manage catalogue modal -->
+  <div class="modal-backdrop hidden" id="manageModal" role="dialog" aria-modal="true" aria-labelledby="manageTitle"><div class="modal-card manage-modal"><button class="modal-close" data-close="manageModal" aria-label="Close">×</button><div class="modal-eyebrow">LIBRARIAN WORKSPACE · DEMO</div><h2 id="manageTitle">Manage catalogue</h2><p class="modal-description">Edit or remove records stored in this browser.</p><div id="manageList" class="manage-list"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
