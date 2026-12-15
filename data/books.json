@@ -1,1 +1,11 @@
-
+[
+  {"id":"utm-001","title":"Introduction to Computer Science","author":"Peter J. Denning","isbn":"9780131103627","category":"Computer Science","publisher":"Pearson","year":2022,"floor":"Level 3","section":"Science & Technology","shelf":"B-12","status":"Available","cover":1},
+  {"id":"utm-002","title":"The Design of Everyday Things","author":"Don Norman","isbn":"9780465050659","category":"Design","publisher":"Basic Books","year":2013,"floor":"Level 2","section":"Design & Innovation","shelf":"D-04","status":"Available","cover":2},
+  {"id":"utm-003","title":"Clean Code","author":"Robert C. Martin","isbn":"9780132350884","category":"Software Engineering","publisher":"Prentice Hall","year":2008,"floor":"Level 3","section":"Computing","shelf":"C-08","status":"Borrowed","cover":3},
+  {"id":"utm-004","title":"Data Science from Scratch","author":"Joel Grus","isbn":"9781492041139","category":"Data Science","publisher":"O'Reilly Media","year":2019,"floor":"Level 3","section":"Science & Technology","shelf":"B-16","status":"Available","cover":4},
+  {"id":"utm-005","title":"Thinking, Fast and Slow","author":"Daniel Kahneman","isbn":"9780374533557","category":"Psychology","publisher":"Farrar, Straus and Giroux","year":2011,"floor":"Level 2","section":"Social Sciences","shelf":"A-09","status":"Reference only","cover":5},
+  {"id":"utm-006","title":"Artificial Intelligence: A Modern Approach","author":"Stuart Russell & Peter Norvig","isbn":"9780134610993","category":"Artificial Intelligence","publisher":"Pearson","year":2021,"floor":"Level 3","section":"Computing","shelf":"C-14","status":"Available","cover":6},
+  {"id":"utm-007","title":"Design Thinking for Strategic Innovation","author":"Idris Mootee","isbn":"9781118620120","category":"Design Thinking","publisher":"Wiley","year":2013,"floor":"Level 2","section":"Design & Innovation","shelf":"D-07","status":"Borrowed","cover":2},
+  {"id":"utm-008","title":"Fundamentals of Database Systems","author":"Ramez Elmasri & Shamkant Navathe","isbn":"9780133970777","category":"Database Systems","publisher":"Pearson","year":2016,"floor":"Level 3","section":"Computing","shelf":"C-03","status":"Available","cover":1},
+  {"id":"utm-009","title":"The Pragmatic Programmer","author":"David Thomas & Andrew Hunt","isbn":"9780135957059","category":"Programming","publisher":"Addison-Wesley","year":2019,"floor":"Level 3","section":"Computing","shelf":"C-11","status":"Available","cover":3}
+]
