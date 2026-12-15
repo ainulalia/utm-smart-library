@@ -54,6 +54,7 @@ function handleBarcodeResult(code){
 }
 
 window.addEventListener('DOMContentLoaded',()=>{
+  try {
   loadBooks();renderBooks();updateAdminStats();
   $('searchInput').addEventListener('input',()=>renderBooks());
   $('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')renderBooks();});
@@ -73,5 +74,12 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach(m=>closeModal(m.id));});
   $('mobileMenuBtn').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
   document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{$('mainNav').classList.remove('open');document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active'));link.classList.add('active');}));
+  } catch (error) {
+    console.error('UTM Smart Library initialization failed:', error);
+    const count = document.getElementById('resultsCount');
+    if (count) count.textContent = 'The website could not start. Please refresh and check the JavaScript files.';
+    const toast = document.getElementById('toast');
+    if (toast) { toast.textContent = 'Website setup error. Check js/app.js and js/scanner.js are uploaded.'; toast.classList.add('show'); }
+  }
 });
 window.handleBarcodeResult=handleBarcodeResult;
